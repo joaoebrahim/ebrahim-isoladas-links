@@ -17,10 +17,14 @@
 # =====================================================================
 
 # ------------------------------ AJUSTE AQUI ---------------------------
-$Titulo   = 'SESAU/CEBRASPE 2026'
+$Titulo   = 'Três turmas abertas'
 $Etiqueta = 'CURSO ONLINE  ·  KIWIFY'
-$Chamada  = '20 aulas gravadas, no padrão da banca.'
-$Preco    = '197,00'
+$Chamada  = 'Português por Incidência, Redação por Espelho e SESAU.'
+$Preco    = '197 a 270'
+# Com três turmas em cartaz (197, 220 e 270) o preço sozinho enganaria:
+# esta nota é desenhada ao lado dele. Deixe vazia ('') se voltar a haver
+# uma turma só, que aí o preço volta a ser exato.
+$PrecoNota = ''
 $Endereco = 'joaoebrahim.github.io'
 # ----------------------------------------------------------------------
 
@@ -135,6 +139,12 @@ $g.DrawString($Chamada, $fPitch, $bCreamDim, 112, ($cardY + 208), $sf)
 $g.FillRectangle($bRule, 70, 526, ($W - 140), 1)
 $g.DrawString('R$', $fPriceSm, $bCreamDim, 112, 562, $sf)
 $g.DrawString($Preco, $fPrice, $bCream, 152, 546, $sf)
+
+# A nota vai logo depois do preço, medindo a largura dele para não encostar.
+if ($PrecoNota -ne '') {
+  $pw = Get-TextW $Preco $fPrice
+  $g.DrawString($PrecoNota, $fPriceSm, $bCreamDim, (152 + $pw + 14), 562, $sf)
+}
 
 $uw = Get-TrackedW $Endereco $fUrl 1.0
 Draw-Tracked $Endereco $fUrl $bCreamDim ($W - 112 - $uw) 562 1.0

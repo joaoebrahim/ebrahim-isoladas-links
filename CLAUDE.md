@@ -30,7 +30,17 @@ Isto é a **versão inicial**, deliberadamente enxuta. O plano combinado é evol
 **página de vendas completa**, com relatos de alunos, resultados e prova social. Ao propor
 melhorias, mire nessa direção.
 
-Oferta em cartaz: **SESAU/CEBRASPE 2026**, R$ 197, checkout `pay.kiwify.com.br/QXO9a83`.
+Três turmas em cartaz, com o mesmo peso na página (05/09/2026):
+
+| Turma | Preço | Checkout |
+| --- | --- | --- |
+| SESAU/CEBRASPE 2026 | R$ 197 | `pay.kiwify.com.br/QXO9a83` |
+| Português por Incidência | R$ 220 | `pay.kiwify.com.br/1PJZ3Q3` |
+| Redação por Espelho | R$ 270 | `pay.kiwify.com.br/NoyZCXx` |
+
+A Redação por Espelho tem um bloco `.early-bird` com o bônus dos primeiros matriculados
+(correção e aula individual). É condição declarada pela professora, não prova social —
+quando a promoção acabar, remova o bloco.
 
 ## Identidade visual
 
@@ -57,9 +67,10 @@ lockup está recriado em HTML/CSS (nítido em qualquer tela, sem peso de imagem)
 
 ## Assinatura do design
 
-A **bolha de gabarito**: a turma aberta é a resposta já marcada em bordô, e os outros links
-são alternativas A/B/C que se preenchem no hover e no foco. É o elemento que dá identidade à
-página — preserve ao mexer no layout.
+A **bolha de gabarito**: cada turma aberta é uma resposta já marcada em bordô, e os links de
+contato são as alternativas A/B/C que se preenchem no hover e no foco. Com três turmas, são
+três bolhas marcadas — as três estão abertas, as três são resposta certa. É o elemento que dá
+identidade à página — preserve ao mexer no layout.
 
 ## Regras de conteúdo
 
@@ -68,9 +79,10 @@ página — preserve ao mexer no layout.
   ("professora mais renomada de Maceió"). Slots existem comentados no HTML para preencher com
   dado real.
 - **Preço âncora** ("De R$ X por") só se for verdade.
-- A oferta secundária (`.alt-offer`) está comentada no arquivo, servindo de molde. Candidatas:
-  e-books (vendidos dentro da área de membros, sem checkout próprio) e a turma da COPEVE/AL
-  (`pay.kiwify.com.br/Vne3mXY`, R$ 97), que saiu em 30/07/2026 por estar em desenvolvimento.
+- A oferta secundária (`.alt-offer`) está comentada no arquivo, servindo de molde. A COPEVE/AL
+  **foi descontinuada** em 05/09/2026 e não deve voltar — o checkout antigo
+  (`pay.kiwify.com.br/Vne3mXY`) continua citado só no comentário, como referência morta.
+  Candidata que sobra: e-books, vendidos dentro da área de membros, sem checkout próprio.
 
 ## Imagem de preview (og.png)
 
@@ -84,6 +96,10 @@ powershell -ExecutionPolicy Bypass -File tools\og.ps1
 Depois commite a `og.png` junto. As meta tags não mudam — apontam para o nome do arquivo.
 
 O título encolhe sozinho até caber no cartão, então nome de turma longo não estoura.
+
+Com mais de uma turma o preço sozinho engana, então o script ganhou `$PrecoNota`, desenhada ao
+lado do valor. Hoje o campo `$Preco` traz a faixa (`197 a 270`) e a nota está vazia. Voltando a
+haver turma única, ponha o valor exato em `$Preco` e deixe a nota vazia.
 
 `tools/og.ps1` precisa estar em **UTF-8 com BOM**. Sem o BOM o PowerShell 5.1 lê como ANSI e
 todo acento sai corrompido na imagem. O script detecta e aborta antes de gerar, mas se o
@@ -111,7 +127,5 @@ rastreamento de conversão no iOS. Se a página receber anúncio pago, domínio 
 
 ## Pendências
 
-- [ ] Foto da professora no cabeçalho (hoje é o monograma LE). A troca é uma linha, comentada
-      no arquivo. Aumenta conversão em página de bio.
 - [ ] Meta Pixel / GA4 no `<head>`.
 - [ ] Prova social real, quando houver.

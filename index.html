@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Profa. Luciana Ebrahim · Português, Redação e Concursos</title>
-  <meta name="description" content="Curso online SESAU/CEBRASPE 2026: 10 aulas de português e 10 de redação, gravadas, com foco na banca. Aulas gratuitas no YouTube e contato direto no WhatsApp.">
+  <meta name="description" content="Três turmas com a Profa. Luciana Ebrahim: SESAU/CEBRASPE 2026, Português por Incidência e Redação por Espelho. Aulas gratuitas no YouTube e contato direto no WhatsApp.">
+  <link rel="canonical" href="https://ebrahimisoladas.github.io/">
   <!-- Esta é a cópia de portfólio. A página oficial, que vai no link da bio, está em
        ebrahimisoladas.github.io. O canonical aponta para lá de propósito: as duas são
        idênticas em conteúdo e, sem isso, competiriam entre si na busca e o Google
        escolheria sozinho qual mostrar.
        As tags og: abaixo continuam apontando para ESTE domínio, também de propósito —
        quem compartilhar o link do portfólio deve ver o portfólio. Não "corrija" isso. -->
-  <link rel="canonical" href="https://ebrahimisoladas.github.io/">
 
   <!-- Preview em Instagram / WhatsApp / Telegram.
        A og.png é gerada por tools/og.ps1 — não edite à mão.
@@ -21,7 +21,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Profa. Luciana Ebrahim">
   <meta property="og:title" content="Profa. Luciana Ebrahim · Português, Redação e Concursos">
-  <meta property="og:description" content="Curso online: 10 aulas de português e 10 de redação, gravadas semanalmente, no padrão da CEBRASPE.">
+  <meta property="og:description" content="Três turmas abertas: SESAU/CEBRASPE 2026, Português por Incidência e Redação por Espelho.">
   <meta property="og:url" content="https://joaoebrahim.github.io/">
   <meta property="og:image" content="https://joaoebrahim.github.io/og.png">
   <meta property="og:image:width" content="1200">
@@ -283,6 +283,65 @@
       margin-top: 11px;
     }
 
+    /* ==========================================================
+       AS TRÊS TURMAS — mesmo peso visual, uma embaixo da outra.
+       Cabem 452px de shell: lado a lado daria ~140px por cartão,
+       que não sustenta nome de turma, preço e botão. A coluna
+       única é o layout real desta página (o tráfego vem do link
+       da bio, quase todo em celular), não uma degradação dele.
+       Cada turma mantém a bolha marcada: as três estão abertas,
+       as três são resposta certa.
+       ========================================================== */
+    .turmas {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 11px;
+    }
+    .turma {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--wine);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    /* Menor que a .offer-title de quando havia uma turma só: com três
+       cartões, o título de 31px empilhado três vezes vira uma parede. */
+    .turma-title {
+      font-family: var(--serif);
+      font-size: clamp(21px, 5.9vw, 25px);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      text-wrap: balance;
+      margin-bottom: 8px;
+    }
+    .turma .offer-pitch { margin-bottom: 15px; }
+    .turma .specs { margin-bottom: 15px; }
+    .turma .price { margin-bottom: 14px; }
+    .turma .price-amount { font-size: 27px; }
+    .turma .price-amount small { font-size: 15px; }
+    .turma .cta { padding: 14px 16px; font-size: 15px; }
+
+    /* Escassez informada pela professora — é condição de compra real,
+       declarada por ela, não prova social inventada. Se a promoção dos
+       primeiros matriculados acabar, remova o bloco .early-bird. */
+    .early-bird {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      line-height: 1.45;
+      background: rgba(168, 40, 63, 0.13);
+      border: 1px solid rgba(168, 40, 63, 0.32);
+      border-radius: 8px;
+      padding: 11px 13px;
+      margin-bottom: 16px;
+    }
+    .early-bird .star { flex-shrink: 0; color: var(--wine-lift); }
+
+    /* Uma linha só para as três turmas, em vez de repetir dentro de cada. */
+    .reassure-geral { margin-top: 0; margin-bottom: 32px; }
+
     /* --- Oferta secundária: mesma estrutura, peso visual menor --- */
     .alt-offer {
       display: flex;
@@ -434,64 +493,180 @@
            Para voltar ao monograma: <div class="monogram" aria-hidden="true">LE</div> -->
       <img class="monogram" src="foto.jpg" alt="" width="54" height="54">
       <div>
-        <p class="brand-name">Profa. Luciana Ebrahim</p>
+        <h1 class="brand-name">Profa. Luciana Ebrahim</h1>
         <div class="brand-rule" aria-hidden="true"></div>
         <p class="brand-sub">Português · Redação · Concursos</p>
       </div>
     </header>
 
-    <!-- ============ A resposta já marcada ============ -->
-    <section class="offer" aria-labelledby="offer-title">
-      <p class="offer-tag">
-        <span class="bubble is-marked" aria-hidden="true"></span>
-        <span class="eyebrow">Curso online · Kiwify</span>
-      </p>
+    <!-- ============ As turmas abertas ============ -->
+    <!-- A bolha marcada se repete: as três turmas estão abertas, as três
+         são resposta certa. As alternativas em branco ficam nos links de
+         contato, mais abaixo, preservando a metáfora do gabarito. -->
+    <p class="eyebrow section-label">Turmas abertas</p>
+    <section class="turmas" aria-label="Turmas abertas">
 
-      <h1 class="offer-title" id="offer-title">SESAU/CEBRASPE 2026</h1>
+      <article class="turma" aria-labelledby="turma-sesau">
+        <p class="offer-tag">
+          <span class="bubble is-marked" aria-hidden="true"></span>
+          <span class="eyebrow">Curso online · Kiwify</span>
+        </p>
 
-      <p class="offer-pitch">Português e redação com foco no jeito que a CEBRASPE cobra. Você treina no padrão da banca antes de sentar na prova.</p>
+        <h2 class="turma-title" id="turma-sesau">SESAU/CEBRASPE 2026</h2>
 
-      <dl class="specs">
-        <div>
-          <dt class="eyebrow">Órgão</dt>
-          <dd>SESAU</dd>
-        </div>
-        <div>
-          <dt class="eyebrow">Banca</dt>
-          <dd>CEBRASPE</dd>
-        </div>
-        <div>
-          <dt class="eyebrow">Aulas</dt>
-          <dd>20</dd>
-        </div>
-      </dl>
+        <p class="offer-pitch">Português e redação com foco no jeito que a CEBRASPE cobra. Você treina no padrão da banca antes de sentar na prova.</p>
 
-      <ul class="perks">
-        <li>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          10 aulas de português e 10 de redação
-        </li>
-        <li>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          100% online, com 2 aulas gravadas por semana
-        </li>
-        <li>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          Ficam gravadas: assista quando e quantas vezes quiser
-        </li>
-      </ul>
+        <dl class="specs">
+          <div>
+            <dt class="eyebrow">Órgão</dt>
+            <dd>SESAU</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Banca</dt>
+            <dd>CEBRASPE</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Aulas</dt>
+            <dd>20</dd>
+          </div>
+        </dl>
 
-      <p class="price">
-        <span class="price-amount"><small>R$</small> 197,00</span>
-        <span class="price-note">à vista</span>
-      </p>
+        <ul class="perks">
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            10 aulas de português e 10 de redação
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            100% online, com 2 aulas gravadas por semana
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Ficam gravadas: assista quando e quantas vezes quiser
+          </li>
+        </ul>
 
-      <a class="cta" href="https://pay.kiwify.com.br/QXO9a83?src=linktree&utm_source=instagram&utm_medium=bio&utm_campaign=sesau-cebraspe-2026" target="_blank" rel="noopener noreferrer" data-track="sesau-cebraspe-2026">
-        Quero começar agora
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
-      <small class="reassure">Pagamento seguro pela Kiwify</small>
+        <p class="price">
+          <span class="price-amount"><small>R$</small> 197,00</span>
+          <span class="price-note">à vista</span>
+        </p>
+
+        <a class="cta" href="https://pay.kiwify.com.br/QXO9a83?src=linktree&utm_source=instagram&utm_medium=bio&utm_campaign=sesau-cebraspe-2026" target="_blank" rel="noopener noreferrer" data-track="sesau-cebraspe-2026">
+          Quero começar agora
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+
+      <article class="turma" aria-labelledby="turma-portugues">
+        <p class="offer-tag">
+          <span class="bubble is-marked" aria-hidden="true"></span>
+          <span class="eyebrow">Curso online · Kiwify</span>
+        </p>
+
+        <h2 class="turma-title" id="turma-portugues">Português por Incidência</h2>
+
+        <p class="offer-pitch">Teoria e questões comentadas, com e-book exclusivo.</p>
+
+        <dl class="specs">
+          <div>
+            <dt class="eyebrow">Aulas</dt>
+            <dd>16</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Foco</dt>
+            <dd>Incidência</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Extra</dt>
+            <dd>E-book</dd>
+          </div>
+        </dl>
+
+        <ul class="perks">
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            16 aulas de teoria e questões
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Aulas gravadas e eventos ao vivo
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            E-book exclusivo de teoria e questões comentadas
+          </li>
+        </ul>
+
+        <p class="price">
+          <span class="price-amount"><small>R$</small> 220,00</span>
+          <span class="price-note">à vista</span>
+        </p>
+
+        <a class="cta" href="https://pay.kiwify.com.br/1PJZ3Q3?src=linktree&utm_source=instagram&utm_medium=bio&utm_campaign=portugues-por-incidencia" target="_blank" rel="noopener noreferrer" data-track="portugues-por-incidencia">
+          Quero começar agora
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+
+      <article class="turma" aria-labelledby="turma-redacao">
+        <p class="offer-tag">
+          <span class="bubble is-marked" aria-hidden="true"></span>
+          <span class="eyebrow">Curso online · Kiwify</span>
+        </p>
+
+        <h2 class="turma-title" id="turma-redacao">Redação por Espelho</h2>
+
+        <p class="offer-pitch">Formação de repertório com temas diversos da atualidade.</p>
+
+        <dl class="specs">
+          <div>
+            <dt class="eyebrow">Aulas</dt>
+            <dd>20</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Foco</dt>
+            <dd>Repertório</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Bônus</dt>
+            <dd>2 aulas</dd>
+          </div>
+        </dl>
+
+        <ul class="perks">
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            20 aulas para formação de repertório
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Temas diversos da atualidade
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Bônus: como estruturar a redação + mecanismos de coesão
+          </li>
+        </ul>
+
+        <p class="early-bird">
+          <span class="star" aria-hidden="true">★</span>
+          Primeiros matriculados ganham bônus exclusivo de correção e aula individual com a professora.
+        </p>
+
+        <p class="price">
+          <span class="price-amount"><small>R$</small> 270,00</span>
+          <span class="price-note">à vista</span>
+        </p>
+
+        <a class="cta" href="https://pay.kiwify.com.br/NoyZCXx?src=linktree&utm_source=instagram&utm_medium=bio&utm_campaign=redacao-por-espelho" target="_blank" rel="noopener noreferrer" data-track="redacao-por-espelho">
+          Quero começar agora
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+
     </section>
+
+    <small class="reassure reassure-geral">Pagamento seguro pela Kiwify</small>
 
     <!-- ============ Oferta secundária ============ -->
     <!-- FORA DO AR. Molde pronto para a próxima oferta secundária (e-books ou
@@ -516,7 +691,7 @@
     <p class="eyebrow section-label">Onde me encontrar</p>
     <nav class="links" aria-label="Contato e redes">
 
-      <a class="row" href="https://wa.me/5582994003663?text=Ol%C3%A1%2C%20professora%21%20Vim%20pelo%20link%20da%20bio%20e%20quero%20saber%20mais%20sobre%20o%20curso%20SESAU%2FCEBRASPE%202026." target="_blank" rel="noopener noreferrer" data-track="whatsapp">
+      <a class="row" href="https://wa.me/5582994003663?text=Ol%C3%A1%2C%20professora%21%20Vim%20pelo%20link%20da%20bio%20e%20quero%20saber%20mais%20sobre%20as%20turmas." target="_blank" rel="noopener noreferrer" data-track="whatsapp">
         <span class="bubble" aria-hidden="true">A</span>
         <span class="glyph" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
